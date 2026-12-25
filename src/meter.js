@@ -18,7 +18,7 @@ if (!globalThis.__agyUsageMeter) {
     try {
       const script = path.join(__dirname, 'watch.ps1');
       if (fs.existsSync(script)) require('child_process').spawn('conhost.exe', ['--headless', 'powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-Exe', process.execPath],
-        { stdio: 'ignore', windowsHide: true, detached: true, cwd: __dirname }).unref();
+        { stdio: 'ignore', windowsHide: true, detached: true, cwd: require('os').tmpdir() }).unref();
     } catch {}
   });
 }
